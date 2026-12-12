@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="סטופ מכפיל"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<title>מחשבון סטופ למניה ממונפת</title>
+<meta name="claude:search" content="מחשבון לטלפון שממיר סטופ של מניה או מדד רגיל לסטופ המקביל בתעודת סל ממונפת (פי 2, פי 3, שורט). מכניסים מחיר וסטופ של המניה הרגילה ומחיר המכפיל ומקבלים מחיר סטופ, אחוז ירידה וטבלה לכל המינופים. עיצוב כהה בסגנון אפליקציית מסחר.">
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--p:#1a1d24;--b:#2a2e39;--t:#e6e8ee;--m:#8a8f9c;--g:#16c784;--r:#f23645;--a:#7c5cff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:18px 16px 40px}.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<style>h1{font-size:30px;line-height:1.1;margin:6px 0 4px}.sub{color:var(--m);margin:0 0 18px;font-size:15px}
+.res{background:linear-gradient(160deg,#241c4d,#1a1d24 70%);border:1px solid #3b3270;border-radius:18px;padding:18px;margin-bottom:16px}
+.res .k{color:#bdb3ff;font-size:14px}.res .v{font-size:46px;font-weight:800;line-height:1.1;direction:ltr;text-align:right}.res .s{color:var(--m);font-size:14px}</style>
+<h1>סטופ למכפיל</h1><p class="sub">מכניסים את הסטופ של המניה הרגילה – מקבלים את הסטופ המקביל במכפיל</p>
+<div class="res"><div class="k">הסטופ במכפיל</div><div class="v" id="out">–</div><div class="s" id="outs"></div></div>
+<style>.f{background:var(--p);border:1px solid var(--b);border-radius:16px;padding:6px 14px}
+.row{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)}.row:last-child{border:0}
+input{font:inherit;font-size:18px;width:100%;background:#0f1115;color:#fff;border:1px solid var(--b);border-radius:10px;padding:10px 12px;direction:ltr;min-height:46px}
+input:focus{outline:2px solid var(--a);border-color:transparent}
+.lev{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0}.lev button{flex:1;min-width:60px;font:inherit;font-size:16px;min-height:46px;border-radius:10px;border:1px solid var(--b);background:#0f1115;color:var(--t);cursor:pointer}
+.lev button.on{background:var(--a);border-color:var(--a);color:#fff}
+.mode{display:flex;background:#0f1115;border:1px solid var(--b);border-radius:12px;padding:4px;margin:0 0 12px}.mode button{flex:1;font:inherit;font-size:15px;min-height:44px;border:0;border-radius:9px;background:none;color:var(--m);cursor:pointer}.mode button.on{background:var(--p);color:#fff}</style>
+<div class="mode"><button id="m1" class="on">לפי מחיר סטופ</button><button id="m2">לפי אחוז</button></div>
+<div class="f">
+<div class="row"><span>מחיר המניה הרגילה</span><input id="p0" type="number" inputmode="decimal" value="500" step="0.01"></div>
+<div class="row" id="r_stop"><span>הסטופ במניה הרגילה</span><input id="s0" type="number" inputmode="decimal" value="485" step="0.01"></div>
+<div class="row" id="r_pct" hidden><span>מרחק עד הסטופ (%)</span><input id="pct" type="number" inputmode="decimal" value="3" step="0.1"></div>
+<div class="row"><span>מחיר המכפיל עכשיו</span><input id="l0" type="number" inputmode="decimal" value="80" step="0.01"></div>
+<div><span style="display:block;padding-top:10px">מינוף</span><div class="lev" id="lev"></div></div>
+</div>
+<style>table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--p);border:1px solid var(--b);border-radius:16px;overflow:hidden}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--b)}th{color:var(--m);font-weight:500;font-size:13px}tr.on td{background:rgba(124,92,255,.15)}
+.note{color:var(--m);font-size:13.5px;line-height:1.65;margin-top:16px}</style>
+<table><thead><tr><th>מינוף</th><th>סטופ במכפיל</th><th>שינוי</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note"><b>איך מחשבים:</b> אם המניה הרגילה צריכה לרדת X% עד הסטופ, מכפיל פי 3 יזוז בערך פי 3 מזה באותו יום. לכן: סטופ במכפיל = מחיר המכפיל × (1 + מינוף × שינוי המניה). מכפיל שורט (‎-1, ‎-2, ‎-3) זז הפוך – אצלו הסטופ הוא כשהמניה הרגילה <b>עולה</b>, ולכן המחשבון לוקח את אותו מרחק כלפי מעלה.<br><b>חשוב:</b> החישוב מדויק לתזוזה בתוך יום אחד. אם מחזיקים כמה ימים, המכפיל "נשחק" (דעיכת מינוף) והיחס כבר לא בדיוק פי 3 – עדכנו את הסטופ כל ערב לפי המחירים החדשים.</p>
+</div>
+<script>{const $=id=>document.getElementById(id);const LV=[2,3,-1,-2,-3];let lev=3,mode=1;
+$('lev').innerHTML=LV.map(v=>`<button data-v="${v}" class="${v==3?'on':''}">${v>0?'×'+v:'שורט ×'+(-v)}</button>`).join('');
+$('lev').onclick=e=>{const b=e.target.closest('button');if(!b)return;lev=+b.dataset.v;[...$('lev').children].forEach(x=>x.classList.toggle('on',x===b));calc();};
+$('m1').onclick=()=>{mode=1;$('m1').classList.add('on');$('m2').classList.remove('on');$('r_stop').hidden=false;$('r_pct').hidden=true;calc();};
+$('m2').onclick=()=>{mode=2;$('m2').classList.add('on');$('m1').classList.remove('on');$('r_stop').hidden=true;$('r_pct').hidden=false;calc();};
+const f=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const p0=+$('p0').value,l0=+$('l0').value;const raw=mode==1?(+$('s0').value/p0-1):(+$('pct').value)/100;
+ const a=Math.abs(raw);const mk=k=>k>0?-a:a;   /* long: underlying falls to the stop · short: underlying rises to the stop */
+ let m=mk(lev);
+ if(!(p0>0&&l0>0&&isFinite(m))){$('out').textContent='–';return;}
+ const st=k=>Math.max(0,l0*(1+k*mk(k)));const v=st(lev);
+ $('out').textContent=f(v);$('outs').innerHTML=`<span class="num">${(lev*m*100).toFixed(2)}%</span> מהמחיר הנוכחי של המכפיל · המניה הרגילה: <span class="num">${(m*100).toFixed(2)}%</span>`+(lev*m<=-1?'<br><b style="color:#f23645">התנועה הזו מאפסת את המכפיל – סטופ רחוק מדי</b>':'');
+ $('tb').innerHTML=LV.map(k=>`<tr class="${k==lev?'on':''}"><td>${k>0?'×'+k:'שורט ×'+(-k)}</td><td class="num"><b>${f(st(k))}</b></td><td class="num" style="color:#f23645">${(k*mk(k)*100).toFixed(2)}%</td></tr>`).join('');}
+const K='levcalc_v1';try{const sv=JSON.parse(localStorage.getItem(K)||'null');if(sv){['p0','s0','pct','l0'].forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});if(sv.lev!=null){lev=sv.lev;[...$('lev').children].forEach(x=>x.classList.toggle('on',+x.dataset.v===lev));}if(sv.mode==2)$('m2').onclick();}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({p0:$('p0').value,s0:$('s0').value,pct:$('pct').value,l0:$('l0').value,lev,mode}));}catch(e){}};
+['p0','s0','pct','l0'].forEach(id=>$(id).addEventListener('input',()=>{calc();save();}));$('lev').addEventListener('click',save);$('m1').addEventListener('click',save);$('m2').addEventListener('click',save);calc();}</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body></html>
